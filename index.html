@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Equipment Request</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Community Event Equipment Request</h1>
+    <p>Request equipment for your next event.</p>
+  </header>
+
+  <main>
+    <h2>Borrow Equipment</h2>
+    <p class="intro">Fill out the form below. Requests are reviewed by the community team.</p>
+
+    <form id="request-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Full name <span>*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+          <small class="field-error" id="name-error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email address <span>*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <small class="field-error" id="email-error"></small>
+        </div>
+        <div class="field full">
+          <label for="event">Type of event <span>*</span></label>
+          <select id="event" name="event" required>
+            <option value="" disabled selected>Select an event</option>
+            <option>Community gathering</option>
+            <option>Movie night</option>
+            <option>School event</option>
+            <option>Birthday party</option>
+            <option>Other</option>
+          </select>
+          <small class="field-error" id="event-error"></small>
+        </div>
+        <fieldset class="field full gear-field">
+          <legend>Equipment needed <span>*</span> <small>(Choose up to 3)</small></legend>
+          <div class="gear-options">
+            <label class="gear-option"><input type="checkbox" name="gear" value="Folding chairs"><span>Folding chairs</span></label>
+            <label class="gear-option"><input type="checkbox" name="gear" value="Folding table"><span>Folding table</span></label>
+            <label class="gear-option"><input type="checkbox" name="gear" value="String lights"><span>String lights</span></label>
+            <label class="gear-option"><input type="checkbox" name="gear" value="Portable speaker"><span>Portable speaker</span></label>
+          </div>
+          <small class="field-error" id="gear-error"></small>
+        </fieldset>
+        <div class="field">
+          <label for="pickup">Pickup date <span>*</span></label>
+          <input id="pickup" name="pickup" type="date" required>
+          <small class="field-error" id="pickup-error"></small>
+        </div>
+        <div class="field">
+          <label for="return">Return date <span>*</span></label>
+          <input id="return" name="return" type="date" required>
+          <small class="field-error" id="return-error"></small>
+        </div>
+        <div class="field full">
+          <label for="notes">Additional information <small>(Optional)</small></label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Add any notes about your request"></textarea>
+        </div>
+      </div>
+
+      <div class="form-bottom">
+        <p>* Required fields</p>
+        <button type="submit">Submit request</button>
+      </div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+  </main>
+  <footer><p>Community Event Equipment Request · 2026</p></footer>
+</body>
+</html>
